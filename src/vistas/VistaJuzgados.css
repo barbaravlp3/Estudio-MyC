@@ -1,0 +1,300 @@
+
+/* =====================================
+   GESTIÓN DE JUZGADOS
+===================================== */
+
+.contenedor-juzgados {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8px 0 25px;
+    box-sizing: border-box;
+    color: #263449;
+    text-align: left;
+}
+
+/* ENCABEZADO */
+
+.encabezado-juzgados {
+    margin-bottom: 20px;
+    padding-bottom: 13px;
+    border-bottom: 3px solid #c69b56;
+}
+
+.encabezado-juzgados span {
+    display: block;
+    margin-bottom: 5px;
+    color: #8290a2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.encabezado-juzgados h1 {
+    margin: 0;
+    color: #183153;
+    font-size: 26px;
+    font-weight: 750;
+}
+
+/* PANELES */
+
+.panel-juzgados {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    padding: 22px 25px;
+    background: #fff;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(24,49,83,.06);
+}
+
+.titulo-panel-juzgados {
+    margin-bottom: 19px;
+}
+
+.titulo-panel-juzgados h2 {
+    margin: 0 0 5px;
+    color: #183153;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.titulo-panel-juzgados p {
+    margin: 0;
+    color: #8290a2;
+    font-size: 12px;
+}
+
+/* FORMULARIO */
+
+.formulario-juzgados {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    width: 100%;
+}
+
+.campo-juzgado {
+    display: grid;
+    grid-template-columns: minmax(180px,.65fr) minmax(0,1.8fr);
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.campo-juzgado label {
+    color: #34465e;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.campo-juzgado input {
+    width: 100%;
+    min-width: 0;
+    min-height: 39px;
+    padding: 8px 11px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #263449;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.campo-juzgado input:focus {
+    border-color: #00aeca;
+    box-shadow: 0 0 0 3px rgba(0,174,202,.12);
+}
+
+/* BOTONES DEL FORMULARIO */
+
+.acciones-formulario-juzgados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.acciones-formulario-juzgados button {
+    min-width: 200px;
+    min-height: 39px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.boton-principal-juzgados {
+    background: #183153;
+}
+
+.boton-principal-juzgados:hover {
+    background: #254b78;
+}
+
+.acciones-formulario-juzgados .boton-cancelar-juzgados {
+    background: #64748b;
+}
+
+.acciones-formulario-juzgados .boton-cancelar-juzgados:hover {
+    background: #475569;
+}
+
+/* MENSAJES */
+
+.mensaje-juzgados {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #eaf7f8;
+    color: #087f8c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.estado-listado-juzgados {
+    margin: 10px 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* LISTADO */
+
+.lista-juzgados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr));
+    gap: 18px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* TARJETAS */
+
+.tarjeta-juzgado {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 17px;
+    box-sizing: border-box;
+    background: #f8fafc;
+    border: 1px solid #dce3eb;
+    border-left: 4px solid #c69b56;
+    border-radius: 9px;
+    transition: box-shadow .2s, transform .2s;
+}
+
+.tarjeta-juzgado:hover {
+    box-shadow: 0 4px 12px rgba(24,49,83,.08);
+    transform: translateY(-2px);
+}
+
+.numero-tarjeta-juzgado {
+    margin-bottom: 7px;
+    color: #b1843d;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .7px;
+}
+
+.tarjeta-juzgado h3 {
+    margin: 0 0 13px;
+    color: #183153;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.datos-tarjeta-juzgado {
+    flex: 1;
+}
+
+.datos-tarjeta-juzgado p {
+    margin: 7px 0;
+    color: #526176;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.datos-tarjeta-juzgado strong {
+    color: #34465e;
+}
+
+/* ACCIONES DE TARJETAS */
+
+.acciones-tarjeta-juzgado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.acciones-tarjeta-juzgado button {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.boton-modificar-juzgado {
+    background: #183153;
+}
+
+.boton-modificar-juzgado:hover {
+    background: #254b78;
+}
+
+.boton-eliminar-juzgado {
+    background: #a94444;
+}
+
+.boton-eliminar-juzgado:hover {
+    background: #873333;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .contenedor-juzgados {
+        padding: 8px 0 20px;
+    }
+
+    .panel-juzgados {
+        padding: 17px;
+    }
+
+    .campo-juzgado {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .acciones-formulario-juzgados {
+        flex-direction: column;
+    }
+
+    .acciones-formulario-juzgados button {
+        width: 100%;
+    }
+
+    .lista-juzgados {
+        grid-template-columns: 1fr;
+    }
+}

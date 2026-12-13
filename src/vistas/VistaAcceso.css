@@ -1,0 +1,292 @@
+
+/* =========================================
+   PANTALLA DE ACCESO
+========================================= */
+
+.pantalla-acceso {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    background:
+        linear-gradient(rgba(9, 20, 36, 0.88), rgba(9, 20, 36, 0.94)),
+        url("https://i.pinimg.com/736x/06/65/0d/06650d708ba09f85b42ff5d3784923c6.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* =========================================
+   TARJETA PRINCIPAL
+========================================= */
+
+.tarjeta-acceso {
+    width: 100%;
+    max-width: 470px;
+    padding: 38px 42px 25px;
+    background: #ffffff;
+    border-radius: 15px;
+    border-top: 4px solid #c69b56;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================
+   MARCA
+========================================= */
+
+.acceso-marca {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.acceso-marca img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 13px;
+    border: 2px solid #c69b56;
+    margin-bottom: 12px;
+}
+
+.acceso-marca h1 {
+    margin: 0;
+    color: #183153;
+    font-size: 24px;
+    font-weight: 850;
+    letter-spacing: 2px;
+}
+
+.acceso-marca p {
+    margin: 7px 0 0;
+    color: #b18443;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   PANTALLA INICIAL
+========================================= */
+
+.acceso-inicio {
+    text-align: center;
+}
+
+.acceso-inicio h2,
+.formulario-acceso h2 {
+    margin: 0 0 10px;
+    color: #183153;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.acceso-inicio > p,
+.subtitulo-acceso {
+    color: #758398;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 27px;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.boton-acceso {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.boton-acceso.principal {
+    background: #183153;
+    color: #ffffff;
+    border: 1px solid #183153;
+}
+
+.boton-acceso.principal:hover {
+    background: #24466f;
+    border-color: #24466f;
+    transform: translateY(-1px);
+}
+
+.boton-acceso.secundario {
+    margin-top: 12px;
+    background: #ffffff;
+    color: #183153;
+    border: 1px solid #c69b56;
+}
+
+.boton-acceso.secundario:hover {
+    background: #fbf7f0;
+}
+
+.boton-acceso:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   FORMULARIOS
+========================================= */
+
+.formulario-acceso form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.formulario-acceso label {
+    margin-top: 7px;
+    color: #263449;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.formulario-acceso input,
+.formulario-acceso select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #d8e0e9;
+    border-radius: 7px;
+    outline: none;
+    background: #f9fafc;
+    color: #263449;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.formulario-acceso input:focus,
+.formulario-acceso select:focus {
+    border-color: #c69b56;
+    box-shadow: 0 0 0 3px rgba(198, 155, 86, 0.13);
+    background: #ffffff;
+}
+
+.formulario-acceso input::placeholder {
+    color: #a4afbd;
+}
+
+.formulario-acceso form .boton-acceso {
+    margin-top: 16px;
+}
+
+/* =========================================
+   REGISTRO
+========================================= */
+
+.tarjeta-acceso:has(.formulario-registro) {
+    max-width: 540px;
+}
+
+.formulario-registro form {
+    gap: 7px;
+}
+
+.campos-dobles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.campos-dobles > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.aclaracion-rol {
+    margin: 3px 0;
+    color: #8b98a9;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.error-acceso,
+.mensaje-acceso {
+    padding: 11px 13px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.error-acceso {
+    color: #a52b35;
+    background: #fff0f0;
+    border: 1px solid #f2c5c8;
+}
+
+.mensaje-acceso {
+    color: #24613e;
+    background: #eef8f1;
+    border: 1px solid #c5e6d0;
+}
+
+/* =========================================
+   ENLACE VOLVER
+========================================= */
+
+.enlace-acceso {
+    display: block;
+    margin: 19px auto 0;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #8b98a9;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.enlace-acceso:hover {
+    color: #b18443;
+}
+
+/* =========================================
+   PIE
+========================================= */
+
+.pie-acceso {
+    margin-top: 30px;
+    padding-top: 17px;
+    border-top: 1px solid #e8edf2;
+    color: #a0aaba;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 550px) {
+    .pantalla-acceso {
+        padding: 20px 12px;
+    }
+
+    .tarjeta-acceso {
+        padding: 30px 22px 22px;
+    }
+
+    .campos-dobles {
+        grid-template-columns: 1fr;
+    }
+
+    .acceso-marca h1 {
+        font-size: 21px;
+    }
+}

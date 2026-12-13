@@ -1,0 +1,276 @@
+
+/* ========================================
+   GESTIÓN DE CLIENTES
+======================================== */
+
+.contenedor-clientes {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8px 0 25px;
+    box-sizing: border-box;
+    color: #263449;
+    text-align: left;
+}
+
+.contenedor-clientes h1 {
+    color: #183153;
+    font-size: 26px;
+    font-weight: 750;
+    margin: 0 0 20px;
+    padding-bottom: 13px;
+    border-bottom: 3px solid #c69b56;
+}
+
+.contenedor-clientes h2 {
+    color: #183153;
+    font-size: 19px;
+    margin: 0 0 18px;
+}
+
+/* ========================================
+   PANELES
+======================================== */
+
+.contenedor-clientes section {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    padding: 22px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(24,49,83,.06);
+}
+
+/* ========================================
+   PESTAÑAS
+======================================== */
+
+.pestanas-clientes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pestanas-clientes button {
+    padding: 10px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #34465e;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.pestanas-clientes button:hover {
+    background: #edf3f8;
+}
+
+.pestanas-clientes button.activo {
+    background: #183153;
+    border-color: #183153;
+    color: #fff;
+}
+
+/* ========================================
+   FORMULARIOS
+======================================== */
+
+.contenedor-clientes form {
+    display: grid;
+    grid-template-columns: minmax(180px,.65fr) minmax(0,1.8fr);
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 13px;
+}
+
+.contenedor-clientes form label {
+    color: #34465e;
+    font-size: 13px;
+    font-weight: 650;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.contenedor-clientes form input,
+.contenedor-clientes form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 39px;
+    box-sizing: border-box;
+    padding: 8px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #263449;
+    font-size: 14px;
+    outline: none;
+}
+
+.contenedor-clientes form input:focus,
+.contenedor-clientes form select:focus {
+    border-color: #00aeca;
+    box-shadow: 0 0 0 3px rgba(0,174,202,.12);
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+
+.contenedor-clientes form button {
+    width: 100%;
+    max-width: 320px;
+    margin-top: 10px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #183153;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.contenedor-clientes form button:hover {
+    background: #254b78;
+}
+
+.contenedor-clientes form button[type="button"] {
+    background: #64748b;
+}
+
+.contenedor-clientes form button[type="button"]:hover {
+    background: #475569;
+}
+
+/* ========================================
+   MENSAJES
+======================================== */
+
+.contenedor-clientes > p {
+    color: #087f8c;
+    font-weight: 600;
+    margin: 12px 0 18px;
+}
+
+/* ========================================
+   LISTADO DE CLIENTES
+======================================== */
+
+.lista-clientes,
+.list-clientes {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,300px),1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.lista-clientes > li,
+.list-clientes > li {
+    min-width: 0;
+    box-sizing: border-box;
+    background: #f8fafc;
+    border: 1px solid #dce3eb;
+    border-left: 4px solid #c69b56;
+    border-radius: 9px;
+    padding: 17px;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transform: translateY(0) scale(1);
+    position: relative;
+    z-index: 1;
+}
+
+.lista-clientes > li:hover,
+.list-clientes > li:hover {
+    transform: translateY(-5px) scale(1.015);
+    box-shadow: 0 10px 24px rgba(24,49,83,.14);
+    border-color: #c69b56;
+    z-index: 2;
+}
+
+.lista-clientes > li h3,
+.list-clientes > li h3 {
+    color: #183153;
+    font-size: 16px;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.lista-clientes > li p,
+.list-clientes > li p {
+    color: #526176;
+    font-size: 13px;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   BOTONES DE TARJETAS
+======================================== */
+
+.lista-clientes > li button,
+.list-clientes > li button {
+    margin: 12px 7px 0 0;
+    padding: 8px 13px;
+    border: none;
+    border-radius: 6px;
+    background: #183153;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lista-clientes > li button:hover,
+.list-clientes > li button:hover {
+    background: #254b78;
+}
+
+.lista-clientes > li button:last-child,
+.list-clientes > li button:last-child {
+    background: #a94444;
+}
+
+.lista-clientes > li button:last-child:hover,
+.list-clientes > li button:last-child:hover {
+    background: #873333;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 700px) {
+    .contenedor-clientes {
+        padding: 8px 0 20px;
+    }
+
+    .contenedor-clientes form {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor-clientes section {
+        padding: 17px;
+    }
+
+    .lista-clientes,
+    .list-clientes {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-clientes > li:hover,
+    .list-clientes > li:hover {
+        transform: translateY(-3px) scale(1.005);
+    }
+}
+
