@@ -23,6 +23,7 @@ function VistaGestionUsuarios() {
             setUsuarios(respuesta.usuarios || []);
         } catch (err) {
             setError(
+                err.response?.data?.mensaje ||
                 err.response?.data?.error ||
                 'No se pudieron cargar los usuarios.'
             );
@@ -53,6 +54,7 @@ function VistaGestionUsuarios() {
             await cargarUsuarios();
         } catch (err) {
             setError(
+                err.response?.data?.mensaje ||
                 err.response?.data?.error ||
                 'No se pudo resolver la solicitud.'
             );
@@ -79,6 +81,7 @@ function VistaGestionUsuarios() {
             await cargarUsuarios();
         } catch (err) {
             setError(
+                err.response?.data?.mensaje ||
                 err.response?.data?.error ||
                 'No se pudo modificar el estado de la cuenta.'
             );

@@ -1,15 +1,14 @@
 
 import { useEffect, useState } from 'react';
 import './VistaExpedientes.css';
+
 import {
     obtenerExpedientes,
+    obtenerDatosFormularioExpedientes,
     crearExpediente,
     actualizarExpediente,
     eliminarExpediente
 } from '../api/expedientesApi';
-
-import { obtenerClientes } from '../api/clientesApi';
-import { obtenerJuzgados } from '../api/juzgadosApi';
 
 import {
     obtenerClientesExpediente,
@@ -46,19 +45,33 @@ function VistaExpedientes() {
         cargarDatos();
     }, []);
 
-    // Cargar expedientes, clientes, juzgados y sus relaciones
+    // Convertir fechas al formato DD/MM/AAAA sin alterar el día
+    const formatearFecha = (fecha) => {
+        if (!fecha) return 'No registrada';
+
+        const fechaCorta = String(fecha).slice(0, 10);
+        const partes = fechaCorta.split('-');
+
+        if (partes.length !== 3) return 'No registrada';
+
+        const [anio, mes, dia] = partes;
+
+        if (!anio || !mes || !dia) return 'No registrada';
+
+        return `${dia}/${mes}/${anio}`;
+    };
+
+    // Cargar expedientes, datos del formulario y sus relaciones
     const cargarDatos = async () => {
         try {
             setCargando(true);
 
-            const [datosExpedientes, datosClientes, datosJuzgados] =
+            const [datosExpedientes, datosFormulario] =
                 await Promise.all([
                     obtenerExpedientes(),
-                    obtenerClientes(),
-                    obtenerJuzgados()
+                    obtenerDatosFormularioExpedientes()
                 ]);
 
-            // Obtener los clientes relacionados de cada expediente
             const expedientesConClientes = await Promise.all(
                 datosExpedientes.map(async (expediente) => {
 
@@ -74,12 +87,17 @@ function VistaExpedientes() {
             );
 
             setExpedientes(expedientesConClientes);
-            setClientes(datosClientes);
-            setJuzgados(datosJuzgados);
+            setClientes(datosFormulario.clientes || []);
+            setJuzgados(datosFormulario.juzgados || []);
 
         } catch (error) {
             console.error(error);
-            setMensaje('No se pudieron cargar los datos del servidor.');
+
+            setMensaje(
+                error.response?.data?.mensaje ||
+                error.response?.data?.error ||
+                'No se pudieron cargar los datos del servidor.'
+            );
 
         } finally {
             setCargando(false);
@@ -182,6 +200,7 @@ function VistaExpedientes() {
             console.error(error);
 
             setMensaje(
+                error.response?.data?.mensaje ||
                 error.response?.data?.error ||
                 'No se pudo guardar el expediente. Revisá los datos.'
             );
@@ -501,7 +520,12 @@ function VistaExpedientes() {
 
                                 <p>
                                     <strong>Fecha de inicio:</strong>{' '}
-                                    {expediente.FechaInicio}
+                                    {formatearFecha(expediente.FechaInicio)}
+                                </p>
+
+                                <p>
+                                    <strong>Fecha de finalización:</strong>{' '}
+                                    {formatearFecha(expediente.FechaFin)}
                                 </p>
 
                                 <p>
@@ -511,7 +535,9 @@ function VistaExpedientes() {
 
                                 <p>
                                     <strong>Juzgado:</strong>{' '}
-                                    {expediente.Juzgado || 'No asignado'}
+                                    {expediente.NombreJuzgado
+                                        ? `${expediente.Juzgado} - ${expediente.NombreJuzgado}`
+                                        : expediente.Juzgado || 'No asignado'}
                                 </p>
 
                                 <h4>Clientes relacionados</h4>
@@ -575,4 +601,3 @@ function VistaExpedientes() {
 }
 
 export default VistaExpedientes;
-

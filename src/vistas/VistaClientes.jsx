@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import './VistaClientes.css';
+
 import {
     obtenerClientes,
     crearCliente,
@@ -9,6 +10,7 @@ import {
 } from '../api/clientesApi';
 
 function VistaClientes() {
+
     const [pestana, setPestana] = useState('fisicas');
     const [clientes, setClientes] = useState([]);
     const [mensaje, setMensaje] = useState('');
@@ -30,13 +32,31 @@ function VistaClientes() {
 
     const [formulario, setFormulario] = useState(formularioInicial);
 
+    // Formatear fecha como DD/MM/AAAA sin alterar el día
+    const formatearFecha = (fecha) => {
+        if (!fecha) return 'Sin fecha registrada';
+
+        const fechaCorta = String(fecha).slice(0, 10);
+        const partes = fechaCorta.split('-');
+
+        if (partes.length !== 3) return 'Sin fecha registrada';
+
+        const [anio, mes, dia] = partes;
+
+        if (!anio || !mes || !dia) return 'Sin fecha registrada';
+
+        return `${dia}/${mes}/${anio}`;
+    };
+
     const cargarClientes = async () => {
         try {
             const datos = await obtenerClientes();
             setClientes(Array.isArray(datos) ? datos : []);
+
         } catch (error) {
             console.error(error);
             setMensaje('Error al cargar los clientes');
+
         } finally {
             setCargando(false);
         }
@@ -63,6 +83,7 @@ function VistaClientes() {
 
     const cancelarEdicion = () => {
         setIdEditando(null);
+
         setFormulario({
             ...formularioInicial,
             TipoPersona: pestana === 'fisicas' ? '1' : '2'
@@ -83,6 +104,7 @@ function VistaClientes() {
             if (idEditando !== null) {
                 await actualizarCliente(idEditando, datos);
                 setMensaje('Cliente modificado correctamente');
+
             } else {
                 await crearCliente(datos);
                 setMensaje('Cliente registrado correctamente');
@@ -93,7 +115,9 @@ function VistaClientes() {
 
         } catch (error) {
             console.error(error);
+
             setMensaje(
+                error.response?.data?.mensaje ||
                 error.response?.data?.error ||
                 'No se pudo guardar el cliente'
             );
@@ -145,7 +169,9 @@ function VistaClientes() {
 
         } catch (error) {
             console.error(error);
+
             setMensaje(
+                error.response?.data?.mensaje ||
                 error.response?.data?.error ||
                 'No se pudo dar de baja al cliente'
             );
@@ -170,6 +196,7 @@ function VistaClientes() {
             <h1>Gestión de Clientes</h1>
 
             <nav className="pestanas-clientes">
+
                 <button
                     type="button"
                     className={pestana === 'fisicas' ? 'activo' : ''}
@@ -185,9 +212,11 @@ function VistaClientes() {
                 >
                     Personas jurídicas
                 </button>
+
             </nav>
 
             <section>
+
                 <h2>
                     {idEditando !== null
                         ? 'Modificar cliente'
@@ -199,6 +228,7 @@ function VistaClientes() {
                 <form onSubmit={manejarEnvio}>
 
                     <label>DNI / Documento</label>
+
                     <input
                         type="text"
                         name="TipoDni"
@@ -210,6 +240,7 @@ function VistaClientes() {
                     {pestana === 'fisicas' ? (
                         <>
                             <label>Nombre</label>
+
                             <input
                                 type="text"
                                 name="Nombres"
@@ -219,6 +250,7 @@ function VistaClientes() {
                             />
 
                             <label>Apellido</label>
+
                             <input
                                 type="text"
                                 name="ApellidoRsocial"
@@ -230,6 +262,7 @@ function VistaClientes() {
                     ) : (
                         <>
                             <label>Razón social</label>
+
                             <input
                                 type="text"
                                 name="ApellidoRsocial"
@@ -241,6 +274,7 @@ function VistaClientes() {
                     )}
 
                     <label>Domicilio</label>
+
                     <input
                         type="text"
                         name="Domicilio"
@@ -250,6 +284,7 @@ function VistaClientes() {
                     />
 
                     <label>Teléfono</label>
+
                     <input
                         type="tel"
                         name="Telefono"
@@ -259,6 +294,7 @@ function VistaClientes() {
                     />
 
                     <label>Email</label>
+
                     <input
                         type="email"
                         name="Email"
@@ -268,6 +304,7 @@ function VistaClientes() {
                     />
 
                     <label>Localidad</label>
+
                     <input
                         type="text"
                         name="Localidad"
@@ -277,6 +314,7 @@ function VistaClientes() {
                     />
 
                     <label>Código postal</label>
+
                     <input
                         type="text"
                         name="Cpostal"
@@ -286,6 +324,7 @@ function VistaClientes() {
                     />
 
                     <label>Fecha de nacimiento</label>
+
                     <input
                         type="date"
                         name="Fnacimiento"
@@ -312,9 +351,11 @@ function VistaClientes() {
                 </form>
 
                 {mensaje && <p>{mensaje}</p>}
+
             </section>
 
             <section>
+
                 <h2>
                     Listado de {pestana === 'fisicas'
                         ? 'personas físicas'
@@ -322,13 +363,21 @@ function VistaClientes() {
                 </h2>
 
                 {cargando ? (
+
                     <p>Cargando clientes...</p>
+
                 ) : clientesFiltrados.length === 0 ? (
+
                     <p>No hay registros en esta sección.</p>
+
                 ) : (
+
                     <ul className="lista-clientes">
+
                         {clientesFiltrados.map(cliente => (
+
                             <li key={cliente.Id}>
+
                                 <strong>{mostrarNombre(cliente)}</strong>
 
                                 <p>
@@ -343,7 +392,8 @@ function VistaClientes() {
                                 <p>Código postal: {cliente.Cpostal}</p>
 
                                 <p>
-                                    Fecha de nacimiento: {cliente.Fnacimiento || 'Sin fecha registrada'}
+                                    <strong>Fecha de nacimiento:</strong>{' '}
+                                    {formatearFecha(cliente.Fnacimiento)}
                                 </p>
 
                                 <button
@@ -359,10 +409,15 @@ function VistaClientes() {
                                 >
                                     Dar de baja
                                 </button>
+
                             </li>
+
                         ))}
+
                     </ul>
+
                 )}
+
             </section>
 
         </main>
@@ -370,5 +425,4 @@ function VistaClientes() {
 }
 
 export default VistaClientes;
-
 

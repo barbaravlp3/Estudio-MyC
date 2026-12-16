@@ -30,7 +30,11 @@ function VistaJuzgados() {
             setJuzgados(Array.isArray(datos) ? datos : []);
         } catch (error) {
             console.error(error);
-            setMensaje('Error al cargar los juzgados');
+            setMensaje(
+                error.response?.data?.mensaje ||
+                error.response?.data?.error ||
+                'Error al cargar los juzgados'
+            );
         } finally {
             setCargando(false);
         }
@@ -75,6 +79,7 @@ function VistaJuzgados() {
         } catch (error) {
             console.error(error);
             setMensaje(
+                error.response?.data?.mensaje ||
                 error.response?.data?.error ||
                 'No se pudo guardar el juzgado'
             );
@@ -121,6 +126,7 @@ function VistaJuzgados() {
         } catch (error) {
             console.error(error);
             setMensaje(
+                error.response?.data?.mensaje ||
                 error.response?.data?.error ||
                 'No se pudo eliminar el juzgado'
             );
@@ -220,7 +226,10 @@ function VistaJuzgados() {
                     </div>
 
                     <div className="acciones-formulario-juzgados">
-                        <button type="submit" className="boton-principal-juzgados">
+                        <button
+                            type="submit"
+                            className="boton-principal-juzgados"
+                        >
                             {idEditando !== null
                                 ? 'Guardar cambios'
                                 : 'Registrar juzgado'}
@@ -265,7 +274,10 @@ function VistaJuzgados() {
                 ) : (
                     <ul className="lista-juzgados">
                         {juzgados.map(juzgado => (
-                            <li key={juzgado.Id} className="tarjeta-juzgado">
+                            <li
+                                key={juzgado.Id}
+                                className="tarjeta-juzgado"
+                            >
 
                                 <div className="numero-tarjeta-juzgado">
                                     JUZGADO N.º {juzgado.NroJuzgado}

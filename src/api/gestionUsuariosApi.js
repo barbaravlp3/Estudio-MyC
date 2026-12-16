@@ -3,9 +3,7 @@ import api from './axios';
 
 // Obtener todos los usuarios
 export const obtenerUsuarios = async () => {
-    const respuesta = await api.get(
-        '/index.php?recurso=gestionUsuarios&ruta=listar'
-    );
+    const respuesta = await api.get('/gestion-usuarios');
 
     return respuesta.data;
 };
@@ -13,7 +11,7 @@ export const obtenerUsuarios = async () => {
 // Aprobar o rechazar una solicitud de administrador
 export const resolverSolicitud = async (idUsuario, accion) => {
     const respuesta = await api.put(
-        `/index.php?recurso=gestionUsuarios&ruta=resolver/${idUsuario}`,
+        `/gestion-usuarios/resolver/${idUsuario}`,
         { accion }
     );
 
@@ -23,7 +21,7 @@ export const resolverSolicitud = async (idUsuario, accion) => {
 // Dar de baja o reactivar una cuenta
 export const cambiarEstadoCuenta = async (idUsuario, accion) => {
     const respuesta = await api.put(
-        `/index.php?recurso=gestionUsuarios&ruta=estado/${idUsuario}`,
+        `/gestion-usuarios/estado/${idUsuario}`,
         { accion }
     );
 

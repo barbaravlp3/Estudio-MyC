@@ -1,7 +1,6 @@
-:::writing{variant="document" id="63821"}
 # EstudioMYC
 
-Sistema de gestión para un estudio jurídico. Permite administrar clientes, expedientes, juzgados y usuarios mediante una interfaz web con acceso según el rol.
+Sistema web de gestión para un estudio jurídico. Permite administrar clientes, expedientes, juzgados y usuarios mediante una interfaz web con acceso según el rol.
 
 ## Tecnologías utilizadas
 
@@ -13,11 +12,13 @@ Sistema de gestión para un estudio jurídico. Permite administrar clientes, exp
 - CSS
 
 ### Backend
-- PHP 8
+- Node.js
+- Express
 - MySQL
-- PDO
-- Sesiones PHP
-- Control de acceso por roles
+- mysql2
+- Autenticación mediante JWT
+- Encriptación de contraseñas con bcryptjs
+- Control de acceso según roles
 
 ## Funcionalidades
 
@@ -27,10 +28,11 @@ Sistema de gestión para un estudio jurídico. Permite administrar clientes, exp
 - Baja lógica de registros.
 
 ### Expedientes
-- Alta, consulta, modificación y gestión de expedientes.
+- Alta, consulta y modificación de expedientes.
 - Asociación con juzgados.
 - Vinculación de clientes con expedientes.
 - Identificación de la parte demandante.
+- Registro de fechas de inicio y finalización.
 
 ### Juzgados
 - Alta, consulta, modificación y baja de juzgados.
@@ -50,7 +52,8 @@ Sistema de gestión para un estudio jurídico. Permite administrar clientes, exp
 - Acceso a Gestión de Usuarios.
 
 **ABOGADO**
-- Acceso a Expedientes.
+- Acceso al módulo Expedientes.
+- Gestión de expedientes y de sus vinculaciones con clientes y juzgados.
 
 Las solicitudes de registro con rol ADMINISTRADOR requieren aprobación de un administrador existente.
 
@@ -58,71 +61,90 @@ Las solicitudes de registro con rol ADMINISTRADOR requieren aprobación de un ad
 
 ```text
 EstudioMYC/
-├── backend-api/
+├── backend-node/
 │   ├── config/
 │   ├── controllers/
 │   ├── middlewares/
 │   ├── models/
 │   ├── routes/
-│   └── index.php
+│   ├── .env
+│   ├── package.json
+│   └── server.js
 ├── database/
 │   └── MYC.sql
 ├── public/
 ├── src/
 │   ├── api/
 │   ├── assets/
+│   ├── contexto/
 │   └── vistas/
 ├── .gitignore
 ├── index.html
 ├── package.json
+├── package-lock.json
 └── vite.config.js
 ```
 
-## Instalación y ejecución
+## Requisitos
 
-### Requisitos
-- AMPPS o un entorno equivalente.
-- Apache.
-- PHP 8 o superior.
-- MySQL.
 - Node.js y npm.
+- MySQL.
+- Un navegador web.
+
+## Instalación y ejecución
 
 ### 1. Base de datos
 
-1. Iniciar Apache y MySQL.
-2. Abrir phpMyAdmin.
-3. Importar el archivo `database/MYC.sql`.
+1. Iniciar el servidor MySQL.
+2. Abrir phpMyAdmin o un cliente MySQL.
+3. Importar `database/MYC.sql`.
 4. Verificar que se haya creado la base de datos `MYC`.
 
 ### 2. Configuración del backend
 
-Verificar los datos de conexión en:
+Configurar las variables de conexión a MySQL en:
 
-`backend-api/config/db.php`
+`backend-node/.env`
 
-La configuración debe coincidir con las credenciales del servidor MySQL local.
+No publicar este archivo ni compartir sus credenciales.
 
-### 3. Instalación del frontend
+### 3. Instalar dependencias
 
-Desde la carpeta principal del proyecto, ejecutar:
+Desde la carpeta principal:
 
 ```bash
 npm install
 ```
 
-### 4. Iniciar la aplicación
+Desde `backend-node`:
 
-Ejecutar:
+```bash
+npm install
+```
+
+### 4. Iniciar el backend
+
+Desde la carpeta `backend-node`:
+
+```bash
+npm start
+```
+
+El servidor se ejecuta en:
+
+`http://localhost:4801`
+
+### 5. Iniciar el frontend
+
+Desde la carpeta principal:
 
 ```bash
 npm run dev
 ```
 
-Abrir en el navegador la dirección local que informa Vite, habitualmente:
+Abrir la dirección local informada por Vite, habitualmente:
 
 `http://localhost:5173`
-
-El backend PHP se ejecuta mediante Apache dentro de AMPPS.
 
 ## Cuentas de prueba
 
@@ -135,9 +157,8 @@ Estas credenciales son exclusivamente para pruebas y demostración local.
 
 ## Base de datos
 
-El proyecto incluye el archivo SQL para crear la estructura de la base de datos y cargar los registros de usuarios de prueba.
+El proyecto incluye `database/MYC.sql`, que contiene la estructura de las tablas y los registros de prueba necesarios para iniciar la aplicación.
 
 ---
 
 **EstudioMYC — Sistema de gestión jurídica.**
-:::s
