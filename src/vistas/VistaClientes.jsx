@@ -190,6 +190,10 @@ function VistaClientes() {
         return cliente.ApellidoRsocial || 'Razón social sin nombre';
     };
 
+    const etiquetaFecha = pestana === 'fisicas'
+        ? 'Fecha de nacimiento'
+        : 'Fecha de constitución';
+
     return (
         <main className="contenedor-clientes">
 
@@ -323,7 +327,7 @@ function VistaClientes() {
                         required
                     />
 
-                    <label>Fecha de nacimiento</label>
+                    <label>{etiquetaFecha}</label>
 
                     <input
                         type="date"
@@ -392,7 +396,9 @@ function VistaClientes() {
                                 <p>Código postal: {cliente.Cpostal}</p>
 
                                 <p>
-                                    <strong>Fecha de nacimiento:</strong>{' '}
+                                    <strong>
+                                        {etiquetaFecha}:
+                                    </strong>{' '}
                                     {formatearFecha(cliente.Fnacimiento)}
                                 </p>
 
@@ -425,4 +431,5 @@ function VistaClientes() {
 }
 
 export default VistaClientes;
+
 
